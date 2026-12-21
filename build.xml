@@ -42,13 +42,15 @@
     <target name="init-ivy-home" depends="init-ivy-user-home,init-ivy-local-home"/>
 
     <target name="init-ivy" depends="compile-bootstrap,init-ivy-home">
-        <taskdef resource="org/apache/ivy/ant/antlib.xml"
-                 uri="antlib:org.apache.ivy.ant">
+        <classloader name="classloader.ivy">
             <classpath>
                 <pathelement location="${core.classes.build.dir}"/>
                 <pathelement location="${bootstrap.classes.build.dir}"/>
             </classpath>
-        </taskdef>
+        </classloader>
+        <taskdef resource="org/apache/ivy/ant/antlib.xml"
+                 loaderRef="classloader.ivy"
+                 uri="antlib:org.apache.ivy.ant"/>
 
         <ivy:configure override="true"/>
     </target>
