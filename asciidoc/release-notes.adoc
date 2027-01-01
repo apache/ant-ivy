@@ -44,6 +44,10 @@ For details about the following changes, check our JIRA install at link:https://
 
 Note, if you have resolved dependencies with version of Ivy prior to 2.6.1, you may need to remove your Ivy cache for some fixes to have any effect.
 
+- IMPROVEMENT: Since JCraft stopped development of jsch Ivy switched
+  to the official successor https://github.com/mwiede/jsch for the ssh
+  and sftp resolvers.
+
 ////
  Samples :
 - NEW: bla bla bla (jira:IVY-1234[]) (Thanks to Jane Doe)
