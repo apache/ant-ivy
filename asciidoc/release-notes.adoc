@@ -45,8 +45,12 @@ For details about the following changes, check our JIRA install at link:https://
 Note, if you have resolved dependencies with version of Ivy prior to 2.6.1, you may need to remove your Ivy cache for some fixes to have any effect.
 
 - IMPROVEMENT: Since JCraft stopped development of jsch Ivy switched
-  to the official successor https://github.com/mwiede/jsch for the ssh
-  and sftp resolvers.
+  to the official successor link:https://github.com/mwiede/jsch[] for
+  the ssh and sftp resolvers. The newer library supports more SSH
+  algorithms but may need extra configuration if you are using RSA
+  keys to connect to old OpenSSH servers (see
+  link:https://github.com/mwiede/jsch#why-do-ssh-rsa-type-keys-not-work-with-this-jsch-fork-and-my-server[the
+  project's FAQ for details]).
 
 ////
  Samples :
