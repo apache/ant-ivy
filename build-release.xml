@@ -452,9 +452,9 @@
         <ivy2:cachepath organisation="org.apache.commons" settingsRef="sign.settingsId" transitive="false" log="download-only"
                         module="commons-openpgp" revision="1.0-SNAPSHOT" inline="true" pathid="openpgp.classpath"/>
         <ivy2:cachepath organisation="org.bouncycastle" settingsRef="sign.settingsId" log="download-only"
-                        module="bcprov-jdk15on" revision="1.60" inline="true" pathid="bouncycastle.bcprov.classpath"/>
+                        module="bcprov-jdk18on" revision="${bouncycastle.version}" inline="true" pathid="bouncycastle.bcprov.classpath"/>
         <ivy2:cachepath organisation="org.bouncycastle" settingsRef="sign.settingsId" transitive="false" log="download-only"
-                        module="bcpg-jdk15on" revision="1.60" inline="true" pathid="bouncycastle.bcpg.classpath"/>
+                        module="bcpg-jdk18on" revision="${bouncycastle.version}" inline="true" pathid="bouncycastle.bcpg.classpath"/>
 
         <!--
             For some reason, if we use the openpgp:signer task here directly, the bouncycastle security
@@ -770,11 +770,8 @@
         <dependency componentRef="cdx-commons-vfs2"/>
         <dependency componentRef="cdx-apache-oro"/>
         <dependency componentRef="cdx-jsch"/>
-        <dependency componentRef="cdx-jsch.agentproxy"/>
-        <dependency componentRef="cdx-jsch.agentproxy.connector-factory"/>
-        <dependency componentRef="cdx-jsch.agentproxy.jsch"/>
-        <dependency componentRef="cdx-bcpg-jdk15on"/>
-        <dependency componentRef="cdx-bcprov-jdk15on"/>
+        <dependency componentRef="cdx-bcpg-jdk18on"/>
+        <dependency componentRef="cdx-bcprov-jdk18on"/>
         <dependency componentRef="cdx-commons-codec"/>
       </component>
       <license refid="apache-2"/>
@@ -850,60 +847,30 @@
       <additionalComponent
           id="cdx-jsch"
           name="jsch"
-          group="com.jcraft"
+          group="com.github.mwiede"
           description="JSch is a pure Java implementation of SSH2"
           version="${jsch.version}"
           xmlns:cdx="antlib:org.apache.ant.cyclonedx">
         <externalReference
             type="WEBSITE"
-            url="http://www.jcraft.com/"/>
+            url="https://github.com/mwiede/jsch"/>
         <license name="Revised BSD">
-          <url url="http://www.jcraft.com/jsch/LICENSE.txt"/>
+          <url url="https://github.com/mwiede/jsch/blob/master/LICENSE.txt"/>
         </license>
+        <dependency componentRef="cdx-junixsocket-common"/>
       </additionalComponent>
       <additionalComponent
-          id="cdx-jsch.agentproxy"
-          name="jsch.agentproxy"
-          group="com.jcraft"
-          description="a proxy to ssh-agent and Pageant in Java "
-          version="${jsch.agentproxy.version}"
-          xmlns:cdx="antlib:org.apache.ant.cyclonedx">
-        <externalReference
-            type="WEBSITE"
-            url="http://www.jcraft.com/"/>
-        <license name="Revised BSD">
-          <url url="http://www.jcraft.com/jsch/LICENSE.txt"/>
-        </license>
-      </additionalComponent>
-      <additionalComponent
-          id="cdx-jsch.agentproxy.connector-factory"
-          name="jsch.agentproxy.connector-factory"
-          group="com.jcraft"
-          description="a connector factory"
-          version="${jsch.agentproxy.version}"
+          id="cdx-junixsocket-common"
+          name="junixsocket-common"
+          group="com.kohlschutter.junixsocket"
+          description="junixsocket is a Java/JNI library that allows the use of Unix Domain Sockets (AF_UNIX sockets), and other address/protocol families (such as AF_TIPC, AF_VSOCK, and AF_SYSTEM), from Java."
+          version="${junixsocket.version}"
           unknownDependencies="true"
           xmlns:cdx="antlib:org.apache.ant.cyclonedx">
         <externalReference
             type="WEBSITE"
-            url="http://www.jcraft.com/"/>
-        <license name="Revised BSD">
-          <url url="http://www.jcraft.com/jsch/LICENSE.txt"/>
-        </license>
-      </additionalComponent>
-      <additionalComponent
-          id="cdx-jsch.agentproxy.jsch"
-          name="jsch.agentproxy.jsch"
-          group="com.jcraft"
-          description="a library to use jsch-agent-proxy with JSch"
-          version="${jsch.agentproxy.version}"
-          unknownDependencies="true"
-          xmlns:cdx="antlib:org.apache.ant.cyclonedx">
-        <externalReference
-            type="WEBSITE"
-            url="http://www.jcraft.com/"/>
-        <license name="Revised BSD">
-          <url url="http://www.jcraft.com/jsch/LICENSE.txt"/>
-        </license>
+            url="https://kohlschutter.github.io/junixsocket/"/>
+        <license refid="apache-2"/>
       </additionalComponent>
       <additionalComponent
           id="cdx-commons-codec"
@@ -914,19 +881,19 @@
         <license refid="apache-2"/>
       </additionalComponent>
       <additionalComponent
-          id="cdx-bcpg-jdk15on"
-          name="bcpg-jdk15on"
+          id="cdx-bcpg-jdk18on"
+          name="bcpg-jdk18on"
           group="org.bouncycastle"
           version="${bouncycastle.version}"
           xmlns:cdx="antlib:org.apache.ant.cyclonedx">
         <license name="Bouncy Castle Licence">
           <url url="https://www.bouncycastle.org/licence.html"/>
         </license>
-        <dependency componentRef="cdx-bcprov-jdk15on"/>
+        <dependency componentRef="cdx-bcprov-jdk18on"/>
       </additionalComponent>
       <additionalComponent
-          id="cdx-bcprov-jdk15on"
-          name="bcprov-jdk15on"
+          id="cdx-bcprov-jdk18on"
+          name="bcprov-jdk18on"
           group="org.bouncycastle"
           version="${bouncycastle.version}"
           xmlns:cdx="antlib:org.apache.ant.cyclonedx">

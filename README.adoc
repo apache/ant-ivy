@@ -85,7 +85,7 @@ The following provides more details on the included cryptographic
 software:
 
 The Ivy ssh resolver requires the JSch library
-http://www.jcraft.com/jsch/index.html. +
+https://github.com/mwiede/jsch . +
 The sftp and https resolvers requires the Java Cryptography extensions
 https://java.sun.com/javase/technologies/security/. +
 The PGP signature generator requires the BouncyCastle Java cryptography APIs

@@ -33,15 +33,16 @@ import org.apache.ivy.util.Credentials;
 import org.apache.ivy.util.CredentialsUtil;
 import org.apache.ivy.util.Message;
 
+import com.jcraft.jsch.AgentIdentityRepository;
 import com.jcraft.jsch.ChannelSftp;
+import com.jcraft.jsch.IdentityRepository;
 import com.jcraft.jsch.JSch;
 import com.jcraft.jsch.JSchException;
+import com.jcraft.jsch.PageantConnector;
+import com.jcraft.jsch.SSHAgentConnector;
 import com.jcraft.jsch.Session;
 import com.jcraft.jsch.UIKeyboardInteractive;
 import com.jcraft.jsch.UserInfo;
-import com.jcraft.jsch.agentproxy.Connector;
-import com.jcraft.jsch.agentproxy.ConnectorFactory;
-import com.jcraft.jsch.agentproxy.RemoteIdentityRepository;
 
 /**
  * a class to cache SSH Connections and Channel for the SSH Repository each session is defined by
@@ -303,8 +304,14 @@ public final class SshCache {
      */
     private boolean attemptAgentUse(JSch jsch) {
         try {
-            Connector con = ConnectorFactory.getDefault().createConnector();
-            jsch.setIdentityRepository(new RemoteIdentityRepository(con));
+            IdentityRepository irepo;
+            try {
+                irepo = new AgentIdentityRepository(new SSHAgentConnector());
+            } catch (Exception e) {
+                Message.verbose(":: SSH :: Failed to use native access to ssh-agent, will try pageant :: " + e.toString());
+                irepo = new AgentIdentityRepository(new PageantConnector());
+            }
+            jsch.setIdentityRepository(irepo);
             return true;
         } catch (Exception e) {
             Message.verbose(":: SSH :: Failure connecting to agent :: " + e.toString());

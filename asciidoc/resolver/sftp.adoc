@@ -44,7 +44,7 @@ e.g. `pattern="sftp://user:geheim@myserver.com:8022/path/to/my/repos/[artifact].
 
 Note that the authentication features of this resolver are exactly the same as the SSH resolver. Choosing between the two is often a matter of server implementation. If your server supports SFTP, usually it's preferable.
 
-Internally this resolver relies on link:http://www.jcraft.com/jsch/[jsch] as SSH client, which is a popular Java SSH client, used for example in Eclipse.
+Internally this resolver relies on link:https://github.com/mwiede/jsch[jsch] as SSH client, which is a popular Java SSH client.
 
 
 == Attributes
