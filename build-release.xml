@@ -255,7 +255,7 @@
         <generate-book-adoc jsontocfile="${doc.src.dir}/toc.json" destFile="${build.dir}/book/book.adoc"/>
     </target>
 
-    <target name="generate-book" depends="generate-book-adoc,init-asciidoctor">
+    <target name="generate-book" depends="generate-book-adoc,init-asciidoctor" unless="skip.doc">
         <asciidoctor:convert sourceDirectory="${build.dir}/book" outputDirectory="${doc.build.dir}" backend="xhtml5"
                              templateDir="${doc.src.dir}/templates/book" sourceHighlighter="highlightjs" doctype="book">
             <attribute key="version" value="${build.version}"/>
@@ -263,7 +263,7 @@
         </asciidoctor:convert>
     </target>
 
-    <target name="all-doc" depends="javadoc,generate-doc,generate-book"/>
+    <target name="all-doc" depends="javadoc,generate-doc,generate-book" unless="skip.doc"/>
 
     <target name="init-snapshot" depends="default-version">
         <property name="snapshot.full.name" value="apache-ivy-${build.version}"/>

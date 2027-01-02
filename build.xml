@@ -116,6 +116,7 @@
         <mkdir dir="${test.build.dir}"/>
         <mkdir dir="${artifacts.build.dir}"/>
         <mkdir dir="${test.report.dir}"/>
+        <mkdir dir="${doc.build.dir}"/>
     </target>
 
     <target name="clean" description="delete all generated files keeping sources only">
