@@ -452,9 +452,9 @@
         <ivy2:cachepath organisation="org.apache.commons" settingsRef="sign.settingsId" transitive="false" log="download-only"
                         module="commons-openpgp" revision="1.0-SNAPSHOT" inline="true" pathid="openpgp.classpath"/>
         <ivy2:cachepath organisation="org.bouncycastle" settingsRef="sign.settingsId" log="download-only"
-                        module="bcprov-jdk15on" revision="1.60" inline="true" pathid="bouncycastle.bcprov.classpath"/>
+                        module="bcprov-jdk18on" revision="${bouncycastle.version}" inline="true" pathid="bouncycastle.bcprov.classpath"/>
         <ivy2:cachepath organisation="org.bouncycastle" settingsRef="sign.settingsId" transitive="false" log="download-only"
-                        module="bcpg-jdk15on" revision="1.60" inline="true" pathid="bouncycastle.bcpg.classpath"/>
+                        module="bcpg-jdk18on" revision="${bouncycastle.version}" inline="true" pathid="bouncycastle.bcpg.classpath"/>
 
         <!--
             For some reason, if we use the openpgp:signer task here directly, the bouncycastle security
@@ -773,8 +773,8 @@
         <dependency componentRef="cdx-jsch.agentproxy"/>
         <dependency componentRef="cdx-jsch.agentproxy.connector-factory"/>
         <dependency componentRef="cdx-jsch.agentproxy.jsch"/>
-        <dependency componentRef="cdx-bcpg-jdk15on"/>
-        <dependency componentRef="cdx-bcprov-jdk15on"/>
+        <dependency componentRef="cdx-bcpg-jdk18on"/>
+        <dependency componentRef="cdx-bcprov-jdk18on"/>
         <dependency componentRef="cdx-commons-codec"/>
       </component>
       <license refid="apache-2"/>
@@ -914,19 +914,19 @@
         <license refid="apache-2"/>
       </additionalComponent>
       <additionalComponent
-          id="cdx-bcpg-jdk15on"
-          name="bcpg-jdk15on"
+          id="cdx-bcpg-jdk18on"
+          name="bcpg-jdk18on"
           group="org.bouncycastle"
           version="${bouncycastle.version}"
           xmlns:cdx="antlib:org.apache.ant.cyclonedx">
         <license name="Bouncy Castle Licence">
           <url url="https://www.bouncycastle.org/licence.html"/>
         </license>
-        <dependency componentRef="cdx-bcprov-jdk15on"/>
+        <dependency componentRef="cdx-bcprov-jdk18on"/>
       </additionalComponent>
       <additionalComponent
-          id="cdx-bcprov-jdk15on"
-          name="bcprov-jdk15on"
+          id="cdx-bcprov-jdk18on"
+          name="bcprov-jdk18on"
           group="org.bouncycastle"
           version="${bouncycastle.version}"
           xmlns:cdx="antlib:org.apache.ant.cyclonedx">
